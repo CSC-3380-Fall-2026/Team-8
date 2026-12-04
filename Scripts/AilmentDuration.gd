@@ -10,7 +10,7 @@ var mixtures: Dictionary = {
 }
 
 func _ready() -> void:
-	var turn_manager = get_tree().get_first_node_in_group("turn_manager")
+	var turn_manager: Node = get_tree().get_first_node_in_group("turn_manager")
 	if turn_manager != null:
 		turn_manager.turn_ended.connect(_on_turn_ended)
 
@@ -36,7 +36,7 @@ func check_mixture() -> String:
 	return ""
 
 func end_turn() -> void:
-	for ailment in ailments.keys():
+	for ailment: String in ailments.keys():
 		ailments[ailment] -= 1
 		if ailments[ailment] == 0:
 			ailments.erase(ailment)
