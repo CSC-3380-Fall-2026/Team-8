@@ -5,13 +5,17 @@ extends CharacterBody2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 
 @export var MAX_HEALTH: float = 7
+@export var attack_power: int = 5
 
-var health: float = 7:
+var health: float:
 	set(value):
 		health = value
 		_update_progress_bar()
-		_play_animation()
-		
+
+func _ready():
+	health = MAX_HEALTH
+	_update_progress_bar()
+
 func _update_progress_bar():
 	progress_bar.value = (health/MAX_HEALTH) * 100
 	
@@ -27,6 +31,8 @@ func unfocus():
 func take_damage(value):
 	
 	health = max(health - value, 0)
+	
+	_play_animation()
 	
 func is_alive() -> bool:
 	return health > 0

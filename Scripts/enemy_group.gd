@@ -15,13 +15,23 @@ signal next_player
 
 @onready var victory_label = $"../CanvasLayer/VictoryLabel"
 
+@export var boss_spawn_position := Vector2(250, 100)
+
 func _ready():
+	
+	if RunData.encounter_type == "boss":
+
+		for child in get_children():
+			child.queue_free()
+
+		await get_tree().process_frame
+
+		create_boss()
+		
 	enemies = get_children()
 	
 	player_group.all_players_finished.connect(enemy_turn)
 	
-	for i in enemies.size():
-		enemies[i].position = Vector2(0, i*160)
 		
 	show_choice()
 
@@ -98,7 +108,7 @@ func enemy_turn():
 			return
 		var target = living_players.pick_random()
 		
-		target.take_damage(2) ##damage players take
+		target.take_damage(enemy.attack_power) ##damage players take
 		
 		if all_players_defeated():
 			game_over()
@@ -170,8 +180,11 @@ func victory():
 	victory_label.show()
 
 	await get_tree().create_timer(2).timeout
-
-	get_tree().change_scene_to_file("res://Scenes/Map.tscn")
+	
+	if RunData.encounter_type == "boss":
+		get_tree().change_scene_to_file("res://Scenes/End.tscn")
+	else:
+		get_tree().change_scene_to_file("res://Scenes/Map.tscn")
 
 func game_over():
 	
@@ -183,3 +196,13 @@ func game_over():
 	choice.hide()
 
 	print("Game Over")
+	
+	
+func create_boss():
+	var boss = preload("res://Scenes/Boss.tscn").instantiate()
+	
+	add_child(boss)
+	
+	boss.position = boss_spawn_position
+	
+	enemies.append(boss)

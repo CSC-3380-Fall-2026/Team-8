@@ -24,6 +24,7 @@ theme_override_font_sizes/font_size = 100
 text = "Start"
 
 [node name="QuitButton" type="Button" parent="."]
+layout_mode = 0
 offset_left = 570.0
 offset_top = 498.0
 offset_right = 984.0

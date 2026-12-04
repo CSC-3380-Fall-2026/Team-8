@@ -15,10 +15,10 @@ texture = ExtResource("1_hdvqd")
 expand_mode = 1
 
 [node name="EnemyGroup" parent="." instance=ExtResource("1_b25br")]
-position = Vector2(-140, -177)
+position = Vector2(321, 241)
 
 [node name="PlayerGroup" parent="." instance=ExtResource("3_anwxn")]
-position = Vector2(605, -64)
+position = Vector2(1125, 320)
 
 [node name="CanvasLayer" type="CanvasLayer" parent="."]
 

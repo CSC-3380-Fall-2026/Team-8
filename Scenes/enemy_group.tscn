@@ -4,14 +4,16 @@
 [ext_resource type="PackedScene" uid="uid://5odxrobm665w" path="res://Scenes/Combat Character.tscn" id="2_8x4yu"]
 
 [node name="EnemyGroup" type="Node2D"]
-position = Vector2(-212, -177)
 script = ExtResource("1_sib6e")
 
 [node name="CharacterBody2D" parent="." instance=ExtResource("2_8x4yu")]
-position = Vector2(-339, -329)
+position = Vector2(0, -42)
+attack_power = 2
 
 [node name="CharacterBody2D2" parent="." instance=ExtResource("2_8x4yu")]
-position = Vector2(-339, -329)
+position = Vector2(0, 148)
+attack_power = 2
 
 [node name="CharacterBody2D3" parent="." instance=ExtResource("2_8x4yu")]
-position = Vector2(-339, -329)
+position = Vector2(6, 349)
+attack_power = 2

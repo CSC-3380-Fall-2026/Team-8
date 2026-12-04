@@ -34,6 +34,14 @@ func _ready() -> void:
 		unlock_next_rooms()
 	
 func _input(event: InputEvent) -> void:
+	
+	if Input.is_action_just_pressed("ui_cancel"): #Press esc and you'll skip to the boss
+		RunData.encounter_type = "boss"
+		get_tree().change_scene_to_file(
+			"res://Scenes/battle_scene.tscn"
+		)
+		return
+	
 	if event.is_action_pressed("scroll_up"):
 		camera_2d.position.y -= SCROLL_SPEED
 	elif event.is_action_pressed("scroll_down"):
@@ -120,6 +128,11 @@ func _on_map_room_selected(room: Room) -> void:
 		Room.Type.FIGHT:
 			get_tree().change_scene_to_file("res://Scenes/battle_scene.tscn")
 			
+			
+		Room.Type.BOSS:
+			RunData.encounter_type = "boss"
+			get_tree().change_scene_to_file("res://Scenes/battle_scene.tscn")
+		
 		Room.Type.SHOP:
 			unlock_next_rooms()
 			

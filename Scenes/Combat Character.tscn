@@ -46,21 +46,21 @@ script = ExtResource("1_46qkq")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture_filter = 1
-position = Vector2(341, 341)
+position = Vector2(7.00003, -2.99997)
 scale = Vector2(0.1, 0.1)
 texture = ExtResource("1_o875n")
 
 [node name="Focus" type="Sprite2D" parent="."]
 visible = false
-position = Vector2(250, 337)
+position = Vector2(-112, 6.00003)
 scale = Vector2(0.0430469, 0.0536719)
 texture = ExtResource("2_aay8s")
 
 [node name="ProgressBar" type="ProgressBar" parent="."]
-offset_left = 235.0
-offset_top = 234.0
-offset_right = 447.0
-offset_bottom = 266.0
+offset_left = -99.0
+offset_top = -110.0
+offset_right = 113.0
+offset_bottom = -71.0
 theme_override_font_sizes/font_size = 25
 value = 100.0
 
