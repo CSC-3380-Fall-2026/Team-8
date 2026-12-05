@@ -1,5 +1,5 @@
 extends Node
-var party_members: Array = []
+var party_members: Array[Node] = []
 func add_member(character: Node) -> void:
 	party_members.append(character)
 func get_member(index: int) -> Node:
