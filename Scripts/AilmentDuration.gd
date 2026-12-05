@@ -4,8 +4,8 @@ signal ailment_expired(ailment: String)
 
 @export_enum("PLAYER", "ENEMY") var owner_turn: String = "PLAYER"
 
-var ailments: Dictionary = {}
-var mixtures: Dictionary = {
+var ailments: Dictionary[String, int] = {}
+var mixtures: Dictionary[String, Array] = {
 	"Steam": ["Fire", "Water"]
 }
 
