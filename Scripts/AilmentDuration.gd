@@ -5,8 +5,8 @@ signal ailment_expired(ailment: String)
 @export_enum("PLAYER", "ENEMY") var owner_turn: String = "PLAYER"
 
 var ailments: Dictionary[String, int] = {}
-var mixtures: Dictionary[String, Array] = {
-	"Steam": ["Fire", "Water"]
+var mixtures: Dictionary[String, PackedStringArray] = {
+	"Steam": PackedStringArray(["Fire", "Water"])
 }
 
 func _ready() -> void:
@@ -23,14 +23,14 @@ func add_ailment(ailment: String, turns: int) -> void:
 		ailments[ailment] = turns
 		var mixture: String = check_mixture()
 		if mixture != "":
-			var pair: Array = mixtures[mixture]
+			var pair: PackedStringArray = mixtures[mixture]
 			ailments.erase(pair[0])
 			ailments.erase(pair[1])
 			ailments[mixture] = turns
 
 func check_mixture() -> String:
 	for mixture: String in mixtures.keys():
-		var pair: Array = mixtures[mixture]
+		var pair: PackedStringArray = mixtures[mixture]
 		if ailments.has(pair[0]) and ailments.has(pair[1]):
 			return mixture
 	return ""
