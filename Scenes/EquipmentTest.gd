@@ -6,7 +6,7 @@ func _ready() -> void:
 		load("res://Equipment/WaterStaff.tres"),
 		load("res://Equipment/EarthHammer.tres")
 	]
-	for weapon in weapons:
+	for weapon: WeaponData in weapons:
 		print("Weapon: ", weapon.weapon_name)
 		print("Type: ", weapon.weapon_type)
 		print("Damage: ", weapon.damage)
