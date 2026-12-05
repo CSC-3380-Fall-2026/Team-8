@@ -4,7 +4,7 @@ var enemies: Array = []
 var action_queue: Array = []
 var is_battling: bool = false
 var index: int = 0
-var battle_over := false
+var battle_over: bool = false
 
 signal next_player
 @onready var choice: VBoxContainer = $"../CanvasLayer/Choice"
@@ -15,9 +15,9 @@ signal next_player
 
 @onready var victory_label = $"../CanvasLayer/VictoryLabel"
 
-@export var boss_spawn_position := Vector2(250, 100)
+@export var boss_spawn_position: Vector2 = Vector2(250, 100)
 
-func _ready():
+func _ready() -> void:
 	
 	if RunData.encounter_type == "boss":
 
@@ -35,13 +35,10 @@ func _ready():
 		
 	show_choice()
 
-func _process(_delta):
+func _process(_delta: float) -> void:
 	
 	if battle_over:
 		return
-	
-	if battle_over:
-			return
 	if not choice.visible:
 		if Input.is_action_just_pressed("ui_up"):
 			if index > 0:
@@ -62,7 +59,7 @@ func _process(_delta):
 		_action(action_queue)
 
 
-func _attack_enemy(enemy_index):
+func _attack_enemy(enemy_index: int) -> void:
 	
 	enemies[enemy_index].take_damage(6) ## damage the enemies take
 	
@@ -75,7 +72,7 @@ func _attack_enemy(enemy_index):
 	
 	player_group.finish_current_player()
 
-func _action(stack):
+func _action(stack: Array) -> void:
 	
 	for i in stack:
 		enemies[i].take_damage(2)
@@ -92,7 +89,7 @@ func _action(stack):
 	is_battling = false
 	show_choice()
 
-func enemy_turn():
+func enemy_turn() -> void:
 	
 	for enemy in enemies:
 		
@@ -135,25 +132,25 @@ func enemy_turn():
 
 
 
-func switch_focus(x,y):
+func switch_focus(x: int, y: int) -> void:
 	enemies[x].focus()
 	enemies[y].unfocus()
 
-func show_choice():
+func show_choice() -> void:
 	choice.show()
 	choice.find_child("Attack").grab_focus()
 	
-func _reset_focus():
+func _reset_focus() -> void:
 	index = 0
 	for enemy in enemies:
 		enemy.unfocus()
 		
-func _start_choosing():
+func _start_choosing() -> void:
 	_reset_focus()
 	enemies[0].focus()
 
 
-func _on_attack_pressed():
+func _on_attack_pressed() -> void:
 	choice.hide()
 	_start_choosing()
 	
@@ -173,7 +170,7 @@ func all_players_defeated() -> bool:
 			
 	return true
 
-func victory():
+func victory() -> void:
 
 	battle_over = true
 
@@ -186,7 +183,7 @@ func victory():
 	else:
 		get_tree().change_scene_to_file("res://Scenes/Map.tscn")
 
-func game_over():
+func game_over() -> void:
 	
 	battle_over = true
 	
@@ -198,7 +195,7 @@ func game_over():
 	print("Game Over")
 	
 	
-func create_boss():
+func create_boss() -> void:
 	var boss = preload("res://Scenes/Boss.tscn").instantiate()
 	
 	add_child(boss)

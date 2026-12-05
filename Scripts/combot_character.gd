@@ -12,23 +12,24 @@ var health: float:
 		health = value
 		_update_progress_bar()
 
-func _ready():
+
+func _ready() -> void:
 	health = MAX_HEALTH
 	_update_progress_bar()
 
-func _update_progress_bar():
+func _update_progress_bar() -> void:
 	progress_bar.value = (health/MAX_HEALTH) * 100
 	
-func _play_animation():
+func _play_animation() -> void:
 	animation_player.play("Hurt")
 	
-func focus():
+func focus() -> void:
 	_focus.show()
 	
-func unfocus():
+func unfocus() -> void:
 	_focus.hide()
 	
-func take_damage(value):
+func take_damage(value: int) -> void:
 	
 	health = max(health - value, 0)
 	

@@ -1,7 +1,7 @@
 class_name Map
 extends Node2D
 
-const SCROLL_SPEED := 15
+const SCROLL_SPEED: int = 15
 const MAP_ROOM = preload("res://Scenes/map_room.tscn")
 const MAP_LINE = preload("res://Scenes/map_line.tscn")
 
@@ -35,7 +35,7 @@ func _ready() -> void:
 	
 func _input(event: InputEvent) -> void:
 	
-	if Input.is_action_just_pressed("ui_cancel"): #Press esc and you'll skip to the boss
+	if Input.is_action_just_pressed("ui_cancel"): #Press esc on the map and you'll skip to the boss
 		RunData.encounter_type = "boss"
 		get_tree().change_scene_to_file(
 			"res://Scenes/battle_scene.tscn"
@@ -61,10 +61,10 @@ func create_map() -> void:
 				_spawn_room(room)
 		
 	# Boss romm has no next room but we need to spawn it
-	var middle := floori(MapGenerator.MAP_WIDTH * 0.5)
+	var middle: int = floori(MapGenerator.MAP_WIDTH * 0.5)
 	_spawn_room(map_data[MapGenerator.FLOORS-1][middle])
 	
-	var map_width_pixels := MapGenerator.X_DIST * (MapGenerator.MAP_WIDTH-1)
+	var map_width_pixels: float = MapGenerator.X_DIST * (MapGenerator.MAP_WIDTH-1)
 	visuals.position.x = (get_viewport_rect().size.x - map_width_pixels) / 2
 	visuals.position.y = get_viewport_rect().size.y / 2
 	
@@ -76,7 +76,6 @@ func unlock_floor(which_floor: int = floors_climbed) -> void:
 
 func unlock_next_rooms() -> void:
 	for map_room: MapRoom in rooms.get_children():
-		print("last_room =", last_room)
 		if last_room.next_rooms.has(map_room.room):
 			map_room.available = true
 			
@@ -126,6 +125,7 @@ func _on_map_room_selected(room: Room) -> void:
 	
 	match room.type:
 		Room.Type.FIGHT:
+			RunData.encounter_type = "fight"
 			get_tree().change_scene_to_file("res://Scenes/battle_scene.tscn")
 			
 			

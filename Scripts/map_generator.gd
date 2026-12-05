@@ -1,23 +1,23 @@
 class_name MapGenerator
 extends Node
 
-const X_DIST := 60
-const Y_DIST := 100
-const PLACEMENT_RANDOMNESS := 5
-const FLOORS := 15
-const MAP_WIDTH := 10
-const PATHS := 6
-const FIGHT_ROOM_WEIGHT := 10.0
-const SHOP_ROOM_WEIGHT := 2.5
-const CAMPFIRE_ROOM_WEIGHT := 4.0
+const X_DIST: int = 60
+const Y_DIST: int = 100
+const PLACEMENT_RANDOMNESS: int = 5
+const FLOORS: int = 15
+const MAP_WIDTH: int = 10
+const PATHS: int = 6
+const FIGHT_ROOM_WEIGHT: float = 10.0
+const SHOP_ROOM_WEIGHT: float = 2.5
+const CAMPFIRE_ROOM_WEIGHT: float = 4.0
 
-var random_room_type_weights = {
+var random_room_type_weights: Dictionary = {
 	Room.Type.FIGHT: 0.0,
 	Room.Type.CAMPFIRE: 0.0,
 	Room.Type.SHOP: 0.0	
 }
 
-var random_room_type_total_weight := 0
+var random_room_type_total_weight: float = 0.0
 var map_data: Array[Array]
 
 func generate_map() -> Array[Array]:
@@ -43,8 +43,8 @@ func _generate_initial_grid() -> Array[Array]:
 		var adjacent_rooms: Array[Room]= []
 		
 		for j in MAP_WIDTH:
-			var current_room := Room.new()
-			var offset := Vector2(randf(),randf()) * PLACEMENT_RANDOMNESS
+			var current_room: Room = Room.new()
+			var offset: Vector2 = Vector2(randf(), randf()) * PLACEMENT_RANDOMNESS
 			current_room.position = Vector2(j * X_DIST, i * -Y_DIST) + offset
 			current_room.row = i
 			current_room.column = j
@@ -119,7 +119,7 @@ func _would_cross_existing_path(i: int, j: int, room: Room) -> bool:
 
 
 func _setup_boss_room() -> void:
-	var middle := floori(MAP_WIDTH * 0.5)
+	var middle: int = floori(MAP_WIDTH * 0.5)
 	var boss_room := map_data[FLOORS - 1][middle] as Room
 	
 	for j in MAP_WIDTH:
@@ -159,10 +159,10 @@ func _setup_room_types() -> void:
 					
 # rules of map generation
 func _set_room_randomly(room_to_set: Room) -> void:
-	var campfire_below_4 := true
-	var consecutive_campfire := true
-	var consecutive_shop := true
-	var campfire_on_13 := true
+	var campfire_below_4: bool = true
+	var consecutive_campfire: bool = true
+	var consecutive_shop: bool = true
+	var campfire_on_13: bool = true
 	
 	var type_canidate: Room.Type
 	
@@ -206,7 +206,7 @@ func _room_has_parent_of_type(room: Room, type: Room.Type) -> bool:
 	return false
 	
 func _get_random_room_type_by_weight() -> Room.Type:
-	var roll := randf_range(0.0, random_room_type_total_weight)
+	var roll: float = randf_range(0.0, random_room_type_total_weight)
 	
 	for type: Room.Type in random_room_type_weights:
 		if random_room_type_weights[type] > roll:

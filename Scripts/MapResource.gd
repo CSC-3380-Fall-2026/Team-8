@@ -8,7 +8,7 @@ enum Type {NOT_ASSIGNED,FIGHT,EVENT,INN,CAMPFIRE,TREASURE,MINI_BOSS,QUIZ,SCOUTIN
 @export var column: int
 @export var position: Vector2
 @export var next_rooms: Array[Room]
-@export var selected := false
+@export var selected: bool = false
 
 
 
