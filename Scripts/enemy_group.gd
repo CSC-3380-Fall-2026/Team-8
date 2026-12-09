@@ -9,11 +9,11 @@ var battle_over: bool = false
 signal next_player
 @onready var choice: VBoxContainer = $"../CanvasLayer/Choice"
 
-@onready var player_group = $"../PlayerGroup"
+@onready var player_group: Node2D = $"../PlayerGroup"
 
-@onready var game_over_label = $"../CanvasLayer/GameOverLabel"
+@onready var game_over_label: Label = $"../CanvasLayer/GameOverLabel"
 
-@onready var victory_label = $"../CanvasLayer/VictoryLabel"
+@onready var victory_label: Label = $"../CanvasLayer/VictoryLabel"
 
 @export var boss_spawn_position: Vector2 = Vector2(250, 100)
 
@@ -21,7 +21,7 @@ func _ready() -> void:
 	
 	if RunData.encounter_type == "boss":
 
-		for child in get_children():
+		for child: Node in get_children():
 			child.queue_free()
 
 		await get_tree().process_frame
@@ -74,7 +74,7 @@ func _attack_enemy(enemy_index: int) -> void:
 
 func _action(stack: Array) -> void:
 	
-	for i in stack:
+	for i: int in stack:
 		enemies[i].take_damage(2)
 		await get_tree().create_timer(1).timeout
 		
@@ -91,19 +91,19 @@ func _action(stack: Array) -> void:
 
 func enemy_turn() -> void:
 	
-	for enemy in enemies:
+	for enemy: CharacterBody2D in enemies:
 		
 		if enemy.health <= 0:
 			continue
 			
-		var living_players = []
+		var living_players: Array[CharacterBody2D] = []
 		
-		for player in player_group.players:
+		for player: CharacterBody2D in player_group.players:
 			if player.is_alive():
 				living_players.append(player)
 		if living_players.is_empty():
 			return
-		var target = living_players.pick_random()
+		var target: CharacterBody2D = living_players.pick_random()
 		
 		target.take_damage(enemy.attack_power) ##damage players take
 		
@@ -117,10 +117,10 @@ func enemy_turn() -> void:
 		await get_tree().create_timer(1).timeout
 		
 		
-		for player in player_group.players:
+		for player: CharacterBody2D in player_group.players:
 			player.unfocus()
 			
-		for i in range(player_group.players.size()):
+		for i: int in range(player_group.players.size()):
 			if player_group.players[i].health > 0:
 				player_group.index = i
 				player_group.players[i].focus()
@@ -142,7 +142,7 @@ func show_choice() -> void:
 	
 func _reset_focus() -> void:
 	index = 0
-	for enemy in enemies:
+	for enemy: CharacterBody2D in enemies:
 		enemy.unfocus()
 		
 func _start_choosing() -> void:
@@ -157,14 +157,14 @@ func _on_attack_pressed() -> void:
 	
 func all_enemies_defeated() -> bool:
 	
-	for enemy in enemies:
+	for enemy: CharacterBody2D in enemies:
 		if enemy.health > 0: 
 			return false
 			
 	return true
 
 func all_players_defeated() -> bool:
-	for player in player_group.players:
+	for player: CharacterBody2D in player_group.players:
 		if player.health > 0:
 			return false
 			
@@ -196,7 +196,7 @@ func game_over() -> void:
 	
 	
 func create_boss() -> void:
-	var boss = preload("res://Scenes/Boss.tscn").instantiate()
+	var boss: CharacterBody2D = preload("res://Scenes/Boss.tscn").instantiate() as CharacterBody2D
 	
 	add_child(boss)
 	
