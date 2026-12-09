@@ -2,8 +2,8 @@ class_name Map
 extends Node2D
 
 const SCROLL_SPEED: int = 15
-const MAP_ROOM = preload("res://Scenes/map_room.tscn")
-const MAP_LINE = preload("res://Scenes/map_line.tscn")
+const MAP_ROOM: PackedScene = preload("res://Scenes/map_room.tscn")
+const MAP_LINE: PackedScene = preload("res://Scenes/map_line.tscn")
 
 
 @onready var map_generator: MapGenerator = $MapGenerator
@@ -88,7 +88,7 @@ func hide_map() -> void:
 	camera_2d.enabled = false
 	
 func _spawn_room(room: Room) -> void:
-	var new_map_room := MAP_ROOM.instantiate() as MapRoom
+	var new_map_room: MapRoom = MAP_ROOM.instantiate() as MapRoom
 	rooms.add_child(new_map_room)
 	new_map_room.room = room
 	new_map_room.selected.connect(_on_map_room_selected)
@@ -103,7 +103,7 @@ func _connect_lines(room: Room) -> void:
 		return
 		
 	for next: Room in room.next_rooms:
-		var new_map_line := MAP_LINE.instantiate() as Line2D
+		var new_map_line: Line2D = MAP_LINE.instantiate() as Line2D
 		new_map_line.add_point(room.position)
 		new_map_line.add_point(next.position)
 		lines.add_child(new_map_line)
