@@ -10,7 +10,7 @@ signal all_players_finished
 func _ready() -> void:
 	players = get_children()
 	players[0].focus()
-	for i in players.size():
+	for i: int in players.size():
 		players[i].position = Vector2(0,i*160)
 
 func current_player() -> Node:
@@ -21,7 +21,7 @@ func current_player() -> Node:
 		
 
 func finish_current_player() -> void:
-	var old_index = index
+	var old_index: int = index
 	
 	while index < players.size() - 1:
 		index += 1
