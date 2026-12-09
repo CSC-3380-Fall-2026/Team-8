@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://dcuo3jfhes0dn" path="res://Scenes/Player 2.tscn" id="3_pbw6q"]
 [ext_resource type="PackedScene" uid="uid://ohgavwxey576" path="res://Scenes/Enemy.tscn" id="4_rgh2o"]
 [ext_resource type="PackedScene" uid="uid://pqlrx1rck643" path="res://Scenes/CombatMenu.tscn" id="5_menu"]
-[ext_resource type="Script" uid="uid://b8vjqvecxiw63" path="res://Scripts/turn_manager.gd" id="turn_manager"]
+[ext_resource type="Script" uid="uid://doqhjjhygnar7" path="res://Scripts/turn_manager.gd" id="turn_manager"]
 
 [node name="Node2D" type="Node2D"]
 script = ExtResource("1_kln2b")
