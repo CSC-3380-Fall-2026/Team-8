@@ -1,9 +1,9 @@
 extends CharacterBody2D
 
 
-const max_speed: float = 110.0
-const acceleration: float = 10.0
-const friction: float = 8.0
+const max_speed: int = 110
+const acceleration: int = 10
+const friction: int = 8
 
 func _physics_process(delta: float) -> void:
 	var input: Vector2 = Vector2(

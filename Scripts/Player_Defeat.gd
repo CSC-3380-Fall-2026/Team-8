@@ -1,14 +1,12 @@
 extends Node
 
-@onready var player_health = get_node("../Health")
-@onready var player_movement = get_parent()
-@onready var defeat_label = get_node("../DefeatUI/DefeatLabel")
+@onready var player_health: Health = get_node("../Health") as Health
+@onready var player_movement: CharacterBody2D = get_parent() as CharacterBody2D
 
-func _ready():
+func _ready() -> void:
 	player_health.health_depleted.connect(defeat_player)
 
-func defeat_player():
+func defeat_player() -> void:
 	player_movement.velocity = Vector2.ZERO
 	player_movement.set_physics_process(false)
-	defeat_label.show()
-	print("Player Defeated!")
+	print(player_movement.name, " defeated!")
