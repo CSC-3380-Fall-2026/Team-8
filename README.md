@@ -9,7 +9,7 @@ Quality Assurance Tester: Dionie Alexander ([D10n1eAlex](https://github.com/D10n
 
 # About Our Software
 
-Alchemy VS Magic is an RPG roguelike, made in Godot, where you play as a pair of alchemists. You travel through a randomly generated map, fighting enemies to go deeper into a dungeon. Apart from basic RPG actions, you can combine status ailments to create new ones, and the result depends on which ones you mix. You're encouraged to try out new combos based on what you find as you travel through the dungeon to make it to the end.
+Alchemy VS Magic is an RPG roguelike, made in Godot, where you play as a pair of alchemists. You travel through a randomly generated map, fighting enemies to go deeper into a dungeon. In battle, your two alchemists take turns attacking, and then the enemies attack back. You're encouraged to choose your own path through the dungeon and defeat the boss to make it to the end.
 
 ## Platforms Tested on
 - Windows
@@ -45,11 +45,27 @@ Open and run the project in the Godot editor:
 3. The first time the project opens, Godot imports the assets. Wait for it to finish.
 4. Press **F5** (or the Play button in the top right) to run the game. It starts on the title screen (`Scenes/title_screen.tscn`).
 
-Or run it from the command line, from inside the `Team-8` folder (replace `godot` with the path to the Godot 4.4 program you downloaded):
+Or run it from the command line, from inside the `Team-8` folder. Replace `godot` with the path to the Godot 4.4 program you downloaded (for example `.\Godot_v4.4-stable_win64.exe` on Windows, or `/Applications/Godot.app/Contents/MacOS/Godot` on macOS).
+
+The first time, import the project's assets. This only needs to be done once after cloning:
+
+```sh
+godot --headless --path . --import
+```
+
+It may print a few lines starting with `ERROR: ... progress dialog`. Those are normal when Godot imports without opening a window, and the import still finishes.
+
+Then run the game:
 
 ```sh
 godot --path .
 ```
+
+## Controls
+- **Menus:** Click the buttons.
+- **Map:** Scroll with the mouse wheel or trackpad, then click a pulsing node to go there. Press **Esc** to skip to the boss (for testing).
+- **Battle:** Pick **Attack** (click it or press **Enter**), then use the **Up/Down** arrows to choose an enemy and press **Enter** or **Space**. Each alchemist attacks once, then the enemies attack back. Defend isn't done yet, so it's greyed out.
+- **Game Over:** Close the window to exit.
 
 ## Checking That It Works
 1. On the title screen, click **Start**. A new map with traversable nodes appears.
